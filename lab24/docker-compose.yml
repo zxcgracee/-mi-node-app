@@ -1,0 +1,13 @@
+﻿services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+  api:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    ports: ["3000:3000"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/bbmo_01_23
+      DB_NAME: bbmo_01_23
+      JWT_SECRET: change_me
+      JWT_REFRESH_SECRET: change_me_refresh
+    depends_on: [mongo]
